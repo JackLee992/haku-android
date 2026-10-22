@@ -1,0 +1,23 @@
+--- a/server/server-glue.c
++++ b/server/server-glue.c
+@@ -3,9 +3,6 @@
+ #include "frida-core.h"
+ #if defined (HAVE_IOS) || defined (HAVE_TVOS) || defined (HAVE_XROS)
+ # include "server-ios-tvos.h"
+-#endif
+-#ifdef HAVE_ANDROID
+-# include "frida-selinux.h"
+ #endif
+ 
+ #if defined (HAVE_DARWIN)
+@@ -61,7 +58,9 @@
+ #endif
+ 
+ #ifdef HAVE_ANDROID
+-  frida_selinux_patch_policy ();
++  /* Haku Android preserves the device's existing SELinux policy and mode.
++   * Access denied by that policy is reported to the client, never relaxed here.
++   */
+ #endif
+ }
+ 
