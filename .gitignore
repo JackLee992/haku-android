@@ -1,0 +1,17 @@
+.build/
+.server-build/
+.haku-build/
+dist/
+evidence/
+runs/
+.gradle/
+local.properties
+__pycache__/
+*.pyc
+*.apk
+*.dex
+*.so
+*.jks
+*.keystore
+.DS_Store
+
